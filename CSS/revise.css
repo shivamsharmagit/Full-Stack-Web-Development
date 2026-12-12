@@ -1,0 +1,32 @@
+ h1{
+            color:red;
+            background-color:pink;
+        }
+        h4{
+            color:green;
+            background-color:antiquewhite;
+        }
+        button{
+            color:white;
+            background-color:blue;
+        }
+        h2{
+            color:rgb(255,0,255);
+        }
+        hr{
+            border-top: 3px double #333333;
+        }
+        p{
+            background-color:#fff;
+            color:#000;
+            text-align:left;
+            /* font-weight:100; */
+            font-weight: bolder;
+            /* font-weight: 900; */
+            text-decoration:none;
+            line-height:normal;
+            letter-spacing:normal;
+        }
+        a{
+            text-decoration:none;
+        }
