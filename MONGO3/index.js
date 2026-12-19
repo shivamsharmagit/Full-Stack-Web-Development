@@ -2,11 +2,12 @@ const express = require("express");
 const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
-const Chat = require("./models/chat.js")
+const Chat = require("./models/chat.js");
 
-
-app.set("views", path.join(__dirname,"views"));
-app.set("view engine","ejs");
+app.set("views", path.join(__dirname, "views"));
+app.set("view engine", "ejs");
+app.use(express.static(path.join(__dirname, "public")));
+app.use(express.urlencoded({ extended: true }));
 
 main()
 	.then(() => {
@@ -18,6 +19,54 @@ async function main() {
 	await mongoose.connect("mongodb://127.0.0.1:27017/whatsapp"); //whatsapp the database we're trying to connect with
 }
 
+//Index Route
+app.get("/chats", async (req, res) => {
+	let chats = await Chat.find();
+	console.log(chats);
+	// res.send("working"); //work kar raha hai yani db se data aaya hai woh
+	//bhi terminal par print ho rha hai now inhe client ko bhejna hai
+	//jo call laga raha  hai simple array bhej sakte hai but better will be
+	//ki template ki form mai bheje
+	res.render("index.ejs", { chats });
+});
+
+//New Route
+app.get("/chats/new", (req, res) => {
+	res.render("new.ejs");
+});
+
+//Create Route
+app.post("/chats", (req, res) => {
+	let { from, to, msg } = req.body;
+	let newChat = new Chat({
+		from: from,
+		to: to,
+		msg: msg,
+		created_at: new Date(),
+	});
+	newChat
+		.save() //yeh save wala function ya process asynchronous hai
+		//database ke andr kuch bhi save karna delete karna update
+		//karna create karna sari cheezen asynchronous process hai
+		//now ques can be ki kya await likhne ki jarurat hai
+		//kya req,res  upar jo hai asynchrounous banane ki jarurat hai
+		//toh jahan then use hota hai whan await likhne ki jarurat nhi
+		// hoti coz already woh agar thenable hai toh automatically cheezen
+		//await ho rahi hai , sath mai use kar skte hai but generally aisa
+		//nhi krte
+		.then((res) => {
+			console.log("chat was saved");
+		})
+		.catch((err) => {
+			console.log(err);
+		});
+	res.redirect("/chats");
+	//request.body se directly data nahi nikal payenge post
+	//request ke liye jitna bhi data aata hai request.body mai
+	//usko parse karna padta hai for that type
+	//app.use(express.urlencoded{extended: true})
+});
+
 // let chat1 = new Chat({
 // 	from: "neha",
 // 	to: "priya",
@@ -28,8 +77,6 @@ async function main() {
 // chat1.save().then((res) =>{
 // 	console.log(res);
 // })
-
-
 
 app.get("/", (req, res) => {
 	res.send("root is working");
