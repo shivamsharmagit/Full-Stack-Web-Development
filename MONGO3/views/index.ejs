@@ -19,9 +19,19 @@
         </div>
         <p>Received by<i> <%= chat.to %></i></p>
         <hr>
+        <p><%= chat.created_at.toString().split(" ")[4]%></p>
+        <!-- esa karne se kafi saari different information bhi 
+         aa jati hai random date times but we only want the date and time
+         for that we'll convert the whole date to a string for that we 
+         use to string() now its string now time wale part ko nikalne ke liye 
+         we'll use split method with space as the separator now split se separate kiya isliye 
+         commas aa gye [4] yani sirf fourth wle data ko print karana hai-->
+
+
+
+         <p><%= chat.created_at.toString().split(" ").slice(0,4).join(" ")%></p>
     </div>
     <br><br>
 <% } %>
 </body>
 </html>
-
