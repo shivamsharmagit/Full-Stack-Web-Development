@@ -16,7 +16,7 @@ const chatSchema = new mongoose.Schema({
 	created_at: {
 		type: Date,
 		required: true,
-	},
+	},//updated at ka bhi option hota hai create it as homework problem
 });
 
 const Chat = mongoose.model("Chat", chatSchema);

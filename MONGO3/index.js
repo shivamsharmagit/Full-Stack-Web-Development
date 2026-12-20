@@ -3,11 +3,13 @@ const app = express();
 const mongoose = require("mongoose");
 const path = require("path");
 const Chat = require("./models/chat.js");
+const methodOverride =require("method-override");
 
 app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.static(path.join(__dirname, "public")));
 app.use(express.urlencoded({ extended: true }));
+app.use(methodOverride("_method"));
 
 main()
 	.then(() => {
@@ -22,7 +24,7 @@ async function main() {
 //Index Route
 app.get("/chats", async (req, res) => {
 	let chats = await Chat.find();
-	console.log(chats);
+	// console.log(chats);
 	// res.send("working"); //work kar raha hai yani db se data aaya hai woh
 	//bhi terminal par print ho rha hai now inhe client ko bhejna hai
 	//jo call laga raha  hai simple array bhej sakte hai but better will be
@@ -66,6 +68,45 @@ app.post("/chats", (req, res) => {
 	//usko parse karna padta hai for that type
 	//app.use(express.urlencoded{extended: true})
 });
+
+//Edit Route
+app.get("/chats/:id/edit", async(req,res) =>{
+	let{id} =req.params;
+	let chat = await Chat.findById(id);     //as find by id is an asynchronous function
+	//toh then use nahi kar rahe toh make it await and req,res ko async
+	//
+	res.render("edit.ejs",{chat});
+})
+
+//Update Route
+app.put("/chats/:id", async(req,res) =>{
+	let{id}= req.params;
+	let{msg: newMsg} = req.body;
+	let updatedChat = await Chat.findByIdAndUpdate(
+		id,
+		{msg: newMsg},
+		{runValidators: true, new: true}
+	);
+	console.log(updatedChat);
+	res.redirect("/chats");
+});
+
+
+
+//Destroy Route
+app.delete("/chats/:id", async(req,res)=>{
+	let {id} = req.params;
+	let deletedChat = await Chat.findByIdAndDelete(id);
+	console.log(deletedChat);
+	res.redirect("/chats");
+	//ek pop up bhi bhej skte hai delete karne se phele for that public ke 
+	//andr ek app.js banao
+})
+
+
+
+
+
 
 // let chat1 = new Chat({
 // 	from: "neha",
