@@ -1,0 +1,16 @@
+#container{
+    width:900px;
+    height:50px;
+    background-color: pink;
+    border:2px solid green;
+    border-radius: 5px;
+    margin:250px auto;
+    display:flex;
+    justify-content:flex-start;
+    align-items:center;
+    font-size:25px;
+}
+#container div{
+    
+   padding-right: 15px;
+}
