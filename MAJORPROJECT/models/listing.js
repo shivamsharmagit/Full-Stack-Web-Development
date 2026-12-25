@@ -14,14 +14,16 @@ const listingSchema = new Schema({
 	image: {
 		//mongoose doucmentation  mai schemas mai virtuals ke andr properties ko get and set karne ke liye
 		//kuch kuch functions likh sakte hai to set value
-		url: {type: String,
-		default: "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",//yeh apne liye hai think it as 
-		set: (v) =>
-			v === ""
-				? "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" //this is for user
-				: v,
+		url: {
+			type: String,
+			default:
+				"https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D", //yeh apne liye hai think it as
+			set: (v) =>
+				v === ""
+					? "https://images.unsplash.com/photo-1501785888041-af3ef285b470?q=80&w=2340&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D" //this is for user
+					: v,
+		},
 	},
-},
 	price: Number,
 	location: String,
 	country: String,

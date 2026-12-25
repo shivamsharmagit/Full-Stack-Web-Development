@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wanderlust</title>
-</head>
-<body>
-    <h3>Listing Details : </h3>
-    <ul>
-        <li><%= listing.title %></li>
-        <li><%= listing.description %></li>
-        <li> &#8377; <%= listing.price.toLocaleString("en-IN") %></li>
-            <!-- &#8377 yeh rupee ka symbol hai and commas add karne ke liye ek function add karna padega indian standard ke hisab se
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Wanderlust</title>
+	</head>
+	<body>
+		<h3>Listing Details :</h3>
+		<ul>
+			<li><%= listing.title %></li>
+			<li><%= listing.description %></li>
+			<li>&#8377; <%= listing.price.toLocaleString("en-IN") %></li>
+			<!-- &#8377 yeh rupee ka symbol hai and commas add karne ke liye ek function add karna padega indian standard ke hisab se
              jiska naam hai toLocaleString("en-IN" matlab indian standard ko follow karne wale hai) yeh kisi bhi no ko string fomat mai convert karta hai with commas-->
-        <li><%= listing.location %></li>
-        <li><%= listing.country %></li>
-        <!-- image se related cheezen styling wale part mai dekhenge -->
-    </ul>
-</body>
+			<li><%= listing.location %></li>
+			<li><%= listing.country %></li>
+			<!-- image se related cheezen styling wale part mai dekhenge -->
+		</ul>
+	</body>
 </html>
